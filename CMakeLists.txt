@@ -16,12 +16,12 @@ cmake_minimum_required(VERSION 4.0)
 
 project(
   adbc_driver_quack
-  VERSION 0.1.0
+  VERSION 0.1.1
   DESCRIPTION "ADBC driver for remote DuckDB via Quack"
   LANGUAGES C CXX)
 
 set(ADBC_DRIVER_QUACK_DUCKDB_VERSION
-    "2.0.0"
+    "2.0.1"
     CACHE STRING "DuckDB version used by the Quack driver")
 set(ADBC_DRIVER_QUACK_DUCKDB_TAG "v${ADBC_DRIVER_QUACK_DUCKDB_VERSION}")
 if(ADBC_DRIVER_QUACK_DUCKDB_VERSION MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+$")

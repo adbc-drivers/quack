@@ -26,7 +26,7 @@ root with CMake. There is no `rust/` or `go/` implementation directory.
 
 - `CMakeLists.txt` is the root project. It requires CMake 4, uses C++20,
   finds ZLIB, OpenSSL, and CURL, fetches DuckDB, nanoarrow, and uriparser with
-  `FetchContent`, pins DuckDB's `v2.0.0` tag with its Quack and
+  `FetchContent`, pins DuckDB's `v2.0.1` tag with its Quack and
   HTTPFS extension configurations, configures generated build metadata, and
   adds `src/` and `tests/`.
 - `src/CMakeLists.txt` builds `adbc_driver_quack_helpers` and the shared
@@ -102,11 +102,11 @@ before issuing another query on the
 same connection because DuckDB permits only one active streaming query result
 per connection.
 
-The client builds against `v2.0.0`. The validation server uses the official
-`duckdb/duckdb:2.0.0` Docker image, which supports native AMD64 and ARM64
+The client builds against `v2.0.1`. The validation server uses the official
+`duckdb/duckdb:2.0.1` Docker image, which supports native AMD64 and ARM64
 execution. Both client and server use Quack protocol version 3; DuckDB 1.5.6
 servers use the incompatible protocol version 1.
-Validation selects version `2.0` and expects the server version `2.0.0`.
+Validation selects version `2.0` and expects the server version `2.0.1`.
 `GetInfo` reports the remote server version.
 
 Start the fixture with `docker compose up -d --wait test-service`.
@@ -140,7 +140,7 @@ It requires a vcpkg toolchain via `CMAKE_TOOLCHAIN_FILE`, `VCPKG_ROOT`, or
 `VCPKG_INSTALLATION_ROOT`.
 
 Existing CMake build trees must clear or override the cached
-`ADBC_DRIVER_QUACK_DUCKDB_VERSION` if it does not select `2.0.0`.
+`ADBC_DRIVER_QUACK_DUCKDB_VERSION` if it does not select `2.0.1`.
 
 MSVC Debug builds explicitly define `DEBUG`, which DuckDB uses to enable
 assertion-only helpers. MSVC's default `_DEBUG` alone leaves those helpers
